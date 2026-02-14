@@ -1,0 +1,11 @@
+[rules]
+unused-ignore-comment = "warn"
+unused-type-ignore-comment = "warn"
+
+[src]
+exclude = []
+
+[environment]
+# Extra paths for ty to search for packages
+# This will be populated by rules_lint with external dependencies
+extra-paths = []

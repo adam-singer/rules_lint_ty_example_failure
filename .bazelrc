@@ -1,0 +1,3 @@
+build:lint --aspects=//tools/lint:linters.bzl%ty
+build:lint --@aspect_rules_lint//lint:fail_on_violation
+build:lint -s

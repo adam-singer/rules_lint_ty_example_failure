@@ -1,0 +1,7 @@
+"""Ty configuration files"""
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "ty.toml",
+])

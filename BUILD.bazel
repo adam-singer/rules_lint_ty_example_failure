@@ -1,0 +1,15 @@
+load("@rules_uv//uv:pip.bzl", "pip_compile")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "pyproject.toml",
+])
+
+# Update requirements.txt by running:
+# bazel run //:requirements.update
+pip_compile(
+    name = "requirements",
+    requirements_in = "pyproject.toml",
+    requirements_txt = "requirements.txt",
+)

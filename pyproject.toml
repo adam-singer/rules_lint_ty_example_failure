@@ -1,0 +1,23 @@
+[project]
+name = "python_lint_example"
+version = "1.0.0"
+classifiers = ["Private :: Do Not Upload"]
+
+# Dependencies including 3rd party libraries
+dependencies = [
+    "requests",
+    "pydantic",
+]
+
+# See https://docs.astral.sh/ruff/configuration/
+[tool.ruff]
+line-length = 100
+
+# # See https://docs.astral.sh/ty/reference/configuration/
+# [tool.ty.rules]
+# # Configure ty linting rules here if needed
+# all = "error"
+# # all = "ignore"
+
+# [tool.ty.environment]
+# extra-paths = ["src"]

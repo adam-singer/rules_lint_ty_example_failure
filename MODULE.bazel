@@ -1,0 +1,49 @@
+"Bazel dependencies for Python linting example"
+
+module(
+    name = "python_lint_example",
+    version = "1.0.0",
+)
+
+bazel_dep(name = "aspect_rules_lint", version = "2.1.0")
+
+# Use specific branch with ty write script contents
+# git_override(
+#     module_name = "aspect_rules_lint",
+#     remote = "https://github.com/bazeltools/rules_lint.git",
+#     # https://github.com/aspect-build/rules_lint/pull/758
+#     commit = "4c52c8be33fdda8069ed282f54b0afaaf70a043c",
+# )
+
+# git_override(
+#     module_name = "aspect_rules_lint",
+#     remote = "https://github.com/aspect-build/rules_lint.git",
+#     commit = "21b8facb834c8f343de604657a882b77b365e3d0",
+#     # commit = "35ee86973e8b50c5c68565deaee10e96a96d0b19",
+# )
+
+bazel_dep(name = "aspect_rules_py", version = "1.8.4")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "rules_python", version = "1.8.1")
+bazel_dep(name = "rules_uv", version = "0.88.0")
+bazel_dep(name = "rules_multitool", version = "1.11.1")
+
+python_version = "3.9"
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    python_version = python_version,
+)
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pip",
+    python_version = python_version,
+    requirements_lock = "//:requirements.txt",
+)
+use_repo(pip, "pip")
+
+# Multitool extension for managing external tools like ty
+multitool = use_extension("@rules_multitool//multitool:extension.bzl", "multitool")
+multitool.hub(lockfile = "//tools:multitool.lock.json")
+use_repo(multitool, "multitool")

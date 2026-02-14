@@ -1,0 +1,39 @@
+# Bazel build outputs
+/bazel-*
+
+# Bazel convenience symlinks
+/bazel-bin
+/bazel-out
+/bazel-testlogs
+/bazel-rules_lint_ty_example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Bazel lock files (if using Bzlmod)
+MODULE.bazel.lock
+
+# Editor backups
+*~
+.*.swp
+.*.swo

@@ -1,0 +1,3 @@
+"""Linter binaries and configuration"""
+
+package(default_visibility = ["//:__subpackages__"])
